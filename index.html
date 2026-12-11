@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Shrinkfall</title>
+<meta name="description" content="A top-down battle royale in your browser: loot the island, outlast the closing ring, be the last one standing against a lobby of bots.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%236f8f4b'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23e6463a' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f2c14e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" hidden>
+  <div id="topleft">
+    <canvas id="minimap" width="360" height="360" title="Map (M)"></canvas>
+    <div id="stats"><span id="alive"></span><span id="kills"></span></div>
+    <div id="zoneMsg"></div>
+  </div>
+  <div id="feed"></div>
+  <div id="toast" hidden></div>
+  <div id="prompt" hidden></div>
+  <div id="bottom">
+    <div id="action" hidden><span id="actionLabel"></span><div class="bar"><div id="actionFill"></div></div></div>
+    <div id="gear"></div>
+    <div id="hpWrap"><div id="hpFill"></div><span id="hpText"></span></div>
+  </div>
+  <div id="right">
+    <div id="ammo"><b id="mag"></b><span id="reserve"></span></div>
+    <div id="slots"></div>
+    <div id="items"></div>
+  </div>
+  <button id="pauseBtn" class="icon" title="Pause (Esc)" aria-label="Pause">❚❚</button>
+  <div id="touch" hidden>
+    <button data-key="KeyF" id="tInteract">Pick up</button>
+    <button data-key="KeyR">Reload</button>
+    <button data-key="Digit4">Bandage</button>
+    <button data-key="Digit5">Medkit</button>
+    <button data-key="KeyQ">Swap</button>
+  </div>
+</div>
+
+<div id="spectate" hidden>
+  <span id="specName"></span>
+  <button id="specNext">Next player</button>
+  <button id="specFast">Fast-forward ×4</button>
+  <button id="specLeave">Leave</button>
+</div>
+
+<div id="bigmap" hidden>
+  <canvas id="bigmapCanvas" width="900" height="900"></canvas>
+  <p>The white ring is where the zone closes next. Press M to close.</p>
+</div>
+
+<section id="menu" class="overlay">
+  <div class="panel">
+    <h1>Shrink<span>fall</span></h1>
+    <p class="tag">Land on the island, loot what you can, and be the last one standing as the ring closes in.</p>
+    <label class="field">Your name <input id="name" maxlength="14" placeholder="You" autocomplete="off" spellcheck="false"></label>
+    <div class="field">Players
+      <div class="seg" id="segPlayers"><button data-v="20">20</button><button data-v="40">40</button><button data-v="60">60</button></div>
+    </div>
+    <div class="field">Bots
+      <div class="seg" id="segDiff"><button data-v="easy">Easy</button><button data-v="normal">Normal</button><button data-v="hard">Hard</button></div>
+    </div>
+    <button id="play" class="primary">Play</button>
+    <details>
+      <summary>Controls</summary>
+      <ul class="keys">
+        <li><kbd>WASD</kbd> move · <kbd>mouse</kbd> aim · <kbd>click</kbd> shoot</li>
+        <li><kbd>R</kbd> reload · <kbd>F</kbd> pick up or swap a gun</li>
+        <li><kbd>1</kbd> <kbd>2</kbd> guns · <kbd>3</kbd> fists · <kbd>Q</kbd> last weapon · scroll to cycle</li>
+        <li><kbd>4</kbd> bandage · <kbd>5</kbd> medkit · <kbd>M</kbd> map · <kbd>Esc</kbd> pause</li>
+        <li>Touch: left thumb moves, right thumb aims and fires when pushed out.</li>
+        <li>Ammo, heals, armour and scopes are picked up by walking over them. Bushes hide you until you shoot.</li>
+      </ul>
+    </details>
+    <div class="row"><button id="muteMenu" class="link"></button></div>
+  </div>
+</section>
+
+<section id="result" class="overlay" hidden>
+  <div class="panel">
+    <div id="rank"></div>
+    <h2 id="resultTitle"></h2>
+    <p id="resultLine" class="tag"></p>
+    <div class="statgrid">
+      <div><b id="rKills"></b><span>Kills</span></div>
+      <div><b id="rDamage"></b><span>Damage</span></div>
+      <div><b id="rTime"></b><span>Survived</span></div>
+    </div>
+    <div class="row">
+      <button id="rSpectate">Spectate</button>
+      <button id="rAgain" class="primary">Play again</button>
+      <button id="rMenu">Menu</button>
+    </div>
+  </div>
+</section>
+
+<section id="pause" class="overlay" hidden>
+  <div class="panel">
+    <h2>Paused</h2>
+    <div class="row">
+      <button id="resume" class="primary">Resume</button>
+      <button id="mutePause"></button>
+      <button id="quit">Quit to menu</button>
+    </div>
+  </div>
+</section>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
